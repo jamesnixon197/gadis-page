@@ -198,6 +198,21 @@
     s.appendChild(card);
   }
 
+  function renderTrips() {
+    var s = fill("trips");
+    var tr = C.trips;
+    s.hidden = !(tr && tr.show);
+    if (s.hidden) return;
+    add(s, kicker(tr.kicker), el("h2", null, t(tr.title)), el("p", "intro", t(tr.intro)));
+    var grid = el("div", "trip-grid");
+    tr.items.forEach(function (item) {
+      var place = t(item.place);
+      var overlay = add(el("div", "trip-overlay"), el("span", "badge trip-label", item.label), el("h3", null, place));
+      grid.appendChild(add(el("article", "trip"), img(item.image, place), overlay));
+    });
+    add(s, grid, el("p", "small-note", t(tr.note)));
+  }
+
   // ---------- sticky chat pill ----------
   function renderSticky() {
     var pill = document.getElementById("stickyCta");
@@ -215,7 +230,7 @@
   }
 
   // ---------- page ----------
-  var renderers = [renderHero, renderAbout, renderWork, renderProducts, renderOpportunity, renderContact, renderFooter];
+  var renderers = [renderHero, renderAbout, renderWork, renderTrips, renderProducts, renderOpportunity, renderContact, renderFooter];
 
   function render() {
     document.documentElement.lang = lang;

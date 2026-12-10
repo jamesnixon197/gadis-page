@@ -76,6 +76,20 @@ window.CONTENT = {
     ]
   },
 
+  // TRIPS RULES: these are HER personal goals only. Never write "you can earn
+  // this too" or "join me on this trip". Set show: false to hide the section.
+  trips: {
+    show: true,
+    kicker: { id: "Perjalanan berikutnya", en: "Next trip" },
+    title: { id: "Tujuan saya berikutnya", en: "Where I'm heading next" },
+    intro: { id: "Dua perjalanan yang sedang saya tuju bersama Nu Skin.", en: "Two Nu Skin trips I'm working towards." },
+    items: [
+      { place: "Barcelona", label: "Success Trip 2028", image: "images/sample-trip-1.svg" },
+      { place: { id: "Venesia", en: "Venice" }, label: "Team Elite Trip 2028", image: "images/sample-trip-2.svg" }
+    ],
+    note: { id: "Perjalanan ini adalah target pribadi saya, diberikan berdasarkan syarat resmi Nu Skin. Hasil setiap orang berbeda.", en: "These trips are my personal goals, awarded under Nu Skin's official qualification rules. Everyone's results are different." }
+  },
+
   // PRODUCTS RULES: short, descriptive copy only. No medical or health claims
   // (no "cures", "treats", "clinically proven").
   // price: "" shows a green "Ask for price" link that opens WhatsApp.
