@@ -93,6 +93,31 @@ window.CONTENT = {
     ]
   },
 
+  // OPPORTUNITY RULES: no income figures, no earnings claims, no "earn",
+  // "travel", "financial freedom" or rank/payout numbers. Keep it to the three
+  // pillars, what joining involves, and an invite to message her.
+  // The Beauty & Health pillar is about habits and routines only, never
+  // claims that products improve health.
+  opportunity: {
+    kicker: { id: "Gabung tim saya", en: "Join my team" },
+    title: { id: "Tumbuh dan berkembang bersama tim kami", en: "Grow with our team" },
+    intro: { id: "Kalau kamu suka produk ini dan senang berbagi, kita bisa ngobrol tentang bergabung sebagai distributor independen.", en: "If you like these products and enjoy sharing them, we can chat about joining as an independent distributor." },
+    // icon options: "sparkle", "people", "flag"
+    pillars: [
+      { icon: "sparkle", title: { id: "Kecantikan & Kesehatan", en: "Beauty & Health" }, text: { id: "Belajar rutinitas perawatan diri dan kebiasaan sehat bersama tim.", en: "Learn self-care routines and healthy habits together with the team." } },
+      { icon: "people", title: { id: "Gaya Hidup", en: "Lifestyle" }, text: { id: "Komunitas yang positif, acara seru, dan teman baru yang saling dukung.", en: "A positive community, fun events and new friends who support each other." } },
+      { icon: "flag", title: { id: "Kepemimpinan", en: "Leadership" }, text: { id: "Pelatihan, mentoring, dan rasa percaya diri untuk memimpin dan berbagi.", en: "Training, mentoring and the confidence to lead and share." } }
+    ],
+    stepsTitle: { id: "Cara mulai", en: "How to start" },
+    steps: [
+      { title: { id: "Ngobrol santai dulu", en: "Start with a relaxed chat" }, text: { id: "Kita bicara lewat WhatsApp: apa yang kamu cari dan apakah ini cocok untukmu.", en: "We talk on WhatsApp about what you're looking for and whether it suits you." } },
+      { title: { id: "Pahami cara kerjanya", en: "Understand how it works" }, text: { id: "Saya jelaskan proses pendaftaran resmi dan aturan Nu Skin Indonesia.", en: "I explain the official sign-up process and Nu Skin Indonesia's rules." } },
+      { title: { id: "Mulai dengan dukungan", en: "Start with support" }, text: { id: "Kalau kamu memutuskan bergabung, saya bantu langkah pertamamu.", en: "If you decide to join, I'll help you with your first steps." } }
+    ],
+    note: { id: "Hasil setiap orang berbeda dan bergantung pada usaha masing-masing. Tidak ada jaminan penghasilan.", en: "Everyone's results are different and depend on their own effort. No income is guaranteed." },
+    button: { id: "Tanya tentang bergabung", en: "Ask about joining" }
+  },
+
   contact: {
     kicker: { id: "Kontak", en: "Contact" },
     title: { id: "Yuk, ngobrol", en: "Let's talk" },

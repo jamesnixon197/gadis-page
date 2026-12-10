@@ -170,6 +170,34 @@
       el("p", null, "© " + new Date().getFullYear() + " · " + C.name));
   }
 
+  function renderOpportunity() {
+    var s = fill("join");
+    var o = C.opportunity;
+    s.hidden = !o;
+    if (!o) return;
+    var card = el("div", "opp");
+    add(card, el("p", "kicker", "— " + t(o.kicker)), el("h2", null, t(o.title)), el("p", "intro", t(o.intro)));
+
+    var pillars = el("div", "pillars");
+    o.pillars.forEach(function (p) {
+      var text = add(el("div"), el("h3", null, t(p.title)), el("p", null, t(p.text)));
+      pillars.appendChild(add(el("div", "pillar"), add(el("span", "tile"), icon(p.icon)), text));
+    });
+
+    var steps = el("ol", "steps");
+    o.steps.forEach(function (step) {
+      var text = add(el("div"), el("strong", null, t(step.title)), el("p", null, t(step.text)));
+      steps.appendChild(add(el("li"), el("span", "num"), text));
+    });
+    var stepsBox = add(el("div", "steps-box"), el("h3", null, t(o.stepsTitle)), steps);
+
+    var join = waButton("btn", t(o.button), t(C.whatsappJoinMessage));
+    var action = add(el("div", "opp-action"), el("p", "opp-note", t(o.note)), join);
+
+    add(card, pillars, add(el("div", "opp-bottom"), stepsBox, action));
+    s.appendChild(card);
+  }
+
   // ---------- sticky chat pill ----------
   function renderSticky() {
     var pill = document.getElementById("stickyCta");
@@ -187,7 +215,7 @@
   }
 
   // ---------- page ----------
-  var renderers = [renderHero, renderAbout, renderWork, renderProducts, renderContact, renderFooter];
+  var renderers = [renderHero, renderAbout, renderWork, renderProducts, renderOpportunity, renderContact, renderFooter];
 
   function render() {
     document.documentElement.lang = lang;
