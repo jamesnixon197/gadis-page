@@ -66,7 +66,7 @@ Empty `""` = the video section is hidden.
 
 **B. With gh and git**
 ```
-gh repo clone gadis-landing
+gh repo clone gadis-page
 # edit files
 git add .
 git commit -m "Update content"
