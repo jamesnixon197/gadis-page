@@ -213,6 +213,52 @@
     add(s, grid, el("p", "small-note", t(tr.note)));
   }
 
+  // Accepts a plain 11-character ID, or a watch / youtu.be / shorts link.
+  function youtubeId(value) {
+    value = String(value || "").trim();
+    if (/^[\w-]{11}$/.test(value)) return value;
+    try {
+      var u = new URL(value);
+      var host = u.hostname.replace(/^(www|m)\./, "");
+      var id = "";
+      if (host === "youtu.be") id = u.pathname.slice(1).split("/")[0];
+      else if (host === "youtube.com" && u.pathname === "/watch") id = u.searchParams.get("v") || "";
+      else if (host === "youtube.com") {
+        var m = u.pathname.match(/^\/(shorts|embed|live)\/([\w-]{11})/);
+        if (m) id = m[2];
+      }
+      return /^[\w-]{11}$/.test(id) ? id : "";
+    } catch (e) { return ""; }
+  }
+
+  function renderVideo() {
+    var s = fill("video");
+    var v = C.video;
+    var id = v ? youtubeId(v.youtubeId) : "";
+    s.hidden = !id;
+    if (!id) return;
+
+    var poster = el("button", "video-poster");
+    poster.type = "button";
+    poster.setAttribute("aria-label", t(v.title));
+    var play = el("span", "play");
+    play.appendChild(icon("play"));
+    add(poster, img("https://i.ytimg.com/vi/" + id + "/hqdefault.jpg", t(v.title)), play);
+
+    var frame = add(el("div", "video-frame"), poster);
+    poster.addEventListener("click", function () {
+      var iframe = el("iframe");
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1";
+      iframe.title = t(v.title);
+      iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      iframe.allowFullscreen = true;
+      frame.replaceChildren(iframe);
+    });
+
+    var text = add(el("div", "video-text"), kicker(v.kicker), el("h2", null, t(v.title)), el("p", "intro", t(v.text)));
+    add(s, add(el("div", "video-grid"), text, frame));
+  }
+
   // ---------- sticky chat pill ----------
   function renderSticky() {
     var pill = document.getElementById("stickyCta");
@@ -230,7 +276,7 @@
   }
 
   // ---------- page ----------
-  var renderers = [renderHero, renderAbout, renderWork, renderTrips, renderProducts, renderOpportunity, renderContact, renderFooter];
+  var renderers = [renderHero, renderAbout, renderVideo, renderWork, renderTrips, renderProducts, renderOpportunity, renderContact, renderFooter];
 
   function render() {
     document.documentElement.lang = lang;

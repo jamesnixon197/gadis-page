@@ -65,6 +65,15 @@ window.CONTENT = {
     ]
   },
 
+  // VIDEO (optional): paste a YouTube link or the 11-character ID between the
+  // quotes. Leave it "" and the whole video section stays hidden.
+  video: {
+    kicker: { id: "Kenalan lewat video", en: "Meet me on video" },
+    title: { id: "Dengar langsung dari saya", en: "Hear it from me" },
+    text: { id: "Video singkat saya memperkenalkan diri.", en: "A short video where I introduce myself." },
+    youtubeId: ""
+  },
+
   work: {
     kicker: { id: "Kegiatan saya", en: "My work" },
     title: { id: "Yang saya lakukan", en: "What I do" },
